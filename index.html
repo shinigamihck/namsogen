@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namso Gen - Cyberpunk</title>
+
+<link rel="icon" href="./iconapp.png">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+body{
+font-family:'Orbitron',sans-serif;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(-45deg,#0f0c29,#302b63,#24243e,#000000);
+background-size:400% 400%;
+animation:neonBG 10s ease infinite;
+color:white;
+}
+
+@keyframes neonBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.main-card{
+width:95%;
+max-width:1000px;
+padding:40px;
+border-radius:20px;
+background:rgba(0,0,0,0.7);
+box-shadow:
+0 0 20px #ff00ff,
+0 0 40px #00ffff,
+0 0 60px #ff00ff;
+border:1px solid #ff00ff;
+backdrop-filter:blur(15px);
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+font-size:28px;
+color:#fff;
+text-shadow:0 0 10px #ff00ff,0 0 20px #00ffff;
+letter-spacing:3px;
+}
+
+label{
+display:block;
+margin-bottom:6px;
+color:#00ffff;
+font-size:13px;
+}
+
+input,select{
+width:100%;
+padding:10px 15px;
+margin-bottom:15px;
+border-radius:10px;
+border:1px solid #ff00ff;
+background:black;
+color:#00ffff;
+outline:none;
+transition:.3s;
+}
+
+input:focus,select:focus{
+box-shadow:0 0 10px #ff00ff,0 0 20px #00ffff;
+border-color:#00ffff;
+}
+
+.row{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.col{
+flex:1;
+min-width:150px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:12px;
+background:linear-gradient(45deg,#ff00ff,#00ffff);
+color:black;
+font-weight:bold;
+letter-spacing:2px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #ff00ff,0 0 40px #00ffff;
+}
+
+.result-box{
+margin-top:30px;
+position:relative;
+}
+
+textarea{
+width:100%;
+height:300px;
+background:black;
+color:#00ff99;
+border:1px solid #00ffff;
+border-radius:15px;
+padding:20px;
+resize:none;
+font-size:13px;
+box-shadow:0 0 15px #00ffff inset;
+}
+
+.copy-btn{
+position:absolute;
+right:20px;
+top:40px;
+color:#ff00ff;
+cursor:pointer;
+font-size:18px;
+transition:.3s;
+}
+
+.copy-btn:hover{
+color:#00ffff;
+transform:scale(1.2);
+}
+
+footer{
+text-align:center;
+margin-top:20px;
+font-size:12px;
+color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main-card">
+
+<h1>⚡ NAMSO GEN ⚡</h1>
+<center><h3>Discord: delsgade7</h3></center>
+
+<form>
+
+<label>BIN</label>
+<input type="text" id="bin" placeholder="37513874xx0591x">
+
+<div class="row">
+<div class="col">
+<label>MONTH</label>
+<select id="month">
+<option value="Random">Random</option>
+<option>01</option><option>02</option><option>03</option>
+<option>04</option><option>05</option><option>06</option>
+<option>07</option><option>08</option><option>09</option>
+<option>10</option><option>11</option><option>12</option>
+</select>
+</div>
+
+<div class="col">
+<label>YEAR</label>
+<select id="year">
+<option value="Random">Random</option>
+<option>2024</option><option>2025</option><option>2026</option>
+<option>2027</option><option>2028</option><option>2029</option>
+<option>2030</option><option>2031</option><option>2032</option>
+<option>2033</option><option>2034</option><option>2035</option>
+<option>2036</option><option>2037</option><option>2038</option>
+<option>2039</option><option>2040</option>
+</select>
+</div>
+</div>
+
+<div class="row">
+<div class="col">
+<label>CCV</label>
+<input type="text" id="ccv" placeholder="Random">
+</div>
+
+<div class="col">
+<label>QUANTITY</label>
+<input type="text" id="count" placeholder="20">
+</div>
+</div>
+
+<button type="button" onclick="generate()">GENERATE</button>
+
+</form>
+
+<div class="result-box">
+<label>RESULT</label>
+<i class="fa-solid fa-copy copy-btn" onclick="copyToClipboard()"></i>
+<textarea id="output" readonly></textarea>
+</div>
+
+<footer>
+- Educational Purposes Only -
+</footer>
+
+</div>
+
+<script src="./script.js"></script>
+</body>
+</html>
